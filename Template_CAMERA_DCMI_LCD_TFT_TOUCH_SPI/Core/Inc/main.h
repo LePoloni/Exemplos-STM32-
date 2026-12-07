@@ -75,10 +75,10 @@ void Error_Handler(void);
 #define LD2_GPIO_Port GPIOA
 #define TOUCH_CS_Pin GPIO_PIN_0
 #define TOUCH_CS_GPIO_Port GPIOB
+#define CAMERA_XCLK_Pin GPIO_PIN_1
+#define CAMERA_XCLK_GPIO_Port GPIOB
 #define TFT_DC_Pin GPIO_PIN_12
 #define TFT_DC_GPIO_Port GPIOB
-#define CAMERA_CLK_Pin GPIO_PIN_6
-#define CAMERA_CLK_GPIO_Port GPIOC
 #define TMS_Pin GPIO_PIN_13
 #define TMS_GPIO_Port GPIOA
 #define TCK_Pin GPIO_PIN_14

@@ -58,7 +58,7 @@
  * O buffer precisa ser menor que 112 KB, para não ocupar a SRAM1 inteira.
  */
 #ifdef W320H240
-	//Habilite o define abaixo para usar p recurso de corte (CROP) do DCMI
+	//Habilite o define abaixo para usar o recurso de corte (CROP) do DCMI
 	#define CROP
 	#ifdef CROP
 		//O valor CAPCNT só pode ser um múltiplo de 4
@@ -160,8 +160,8 @@ void init()
 	//de LCD TFT ILI9341.
 	//SPI prescaler = 4 -> 10,5 MHz e 64 -> 656,25 kHz
 
-	tft_unselect();				//Desativa CS do TFT
-	touch_unselect();			//Desativa CS do touch
+	tft_unselect();			//Desativa CS do TFT
+	touch_unselect();		//Desativa CS do touch
 	tft_init();					//Inicializa o display TFT
 }
 /* USER CODE END 0 */
@@ -220,9 +220,9 @@ int main(void)
   tft_fillScreen(BLACK);
   //Plota molduras no LCD
   for(i=0; i<8; i++)
-  {	  	  	  	 //x     y     w               h               color
-	  tft_drawRect(i*20, i*15, 320-(2*(i*20)), 240-(2*(i*15)), WHITE);
-	  HAL_Delay(100);
+  {	  	  	   //x     y     w               h               color
+  	tft_drawRect(i*20, i*15, 320-(2*(i*20)), 240-(2*(i*15)), WHITE);
+  	HAL_Delay(100);
   }
 
   //Mensagem inicial
@@ -233,8 +233,8 @@ int main(void)
   DCMI_estado = HAL_DCMI_GetState (&hdcmi);
 
   //Liga o PWM (clock da câmera)
-  HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
-  htim3.Instance->CCR1 = 2;
+  HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_4);
+  htim3.Instance->CCR4 = 2;
 
   //Reset da câmera
   HAL_GPIO_WritePin(CAMERA_RST_GPIO_Port, CAMERA_RST_Pin, GPIO_PIN_RESET);
@@ -498,7 +498,7 @@ static void MX_TIM3_Init(void)
   sConfigOC.Pulse = 0;
   sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
   sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
-  if (HAL_TIM_PWM_ConfigChannel(&htim3, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+  if (HAL_TIM_PWM_ConfigChannel(&htim3, &sConfigOC, TIM_CHANNEL_4) != HAL_OK)
   {
     Error_Handler();
   }
